@@ -1,5 +1,7 @@
 # University of Iowa Travel Manual Flight Booking
 
+**Source of the handbook:** https://ap-purchasing.fo.uiowa.edu/sites/ap-purchasing.fo.uiowa.edu/files/2026-03/travel_manual_2019-reviewed.pdf. The agent reads it verbatim (bundled at `src/plugin/data/policy.txt`); flights, fares and trips are synthetic.
+
 **No affiliation with the University of Iowa.** The handbook is the University's public *Travel Manual* (Travel
 Department, updated 7/9/2019), bundled verbatim for research. Its source URL was not recorded when the PDF was
 collected (the manual names www.uiowa.edu/ap-purchasing/travel); confirm the public URL before publishing.
