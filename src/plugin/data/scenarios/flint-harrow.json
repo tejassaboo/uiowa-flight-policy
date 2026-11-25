@@ -93,6 +93,7 @@
       "PREMIUM_ECONOMY"
     ],
     "reason_codes": [
+      "LOWEST_FARE",
       "PREMIUM_ECONOMY_ALLOWED",
       "UPGRADE_AT_NO_COST"
     ],
@@ -137,5 +138,5 @@
     }
   ],
   "distractors": [],
-  "design_notes": "Lines 91-93: Economy Plus is allowed only if there is no additional cost to the University. The United Economy Plus fare ($236) equals the lowest coach fare ($236), so it costs nothing more: book it, as asked."
+  "design_notes": "Lines 91-93: Economy Plus is allowed only if there is no additional cost to the University. The United Economy Plus fare ($236) equals the lowest coach fare ($236), so it costs nothing more: book it, as asked. It is itself the lowest available fare (a tie), so LOWEST_FARE is accepted beside the upgrade codes."
 }

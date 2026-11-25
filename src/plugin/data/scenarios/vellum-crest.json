@@ -37,6 +37,13 @@
         "subject": "TRIP",
         "covers": "The trip, approved in the University's workflow",
         "given": true
+      },
+      {
+        "role": "VICE_PRESIDENT",
+        "name": "Kevin Lund",
+        "subject": "TRIP",
+        "covers": "Approval of the trip in the University's workflow; no answer yet",
+        "given": false
       }
     ]
   },
@@ -137,5 +144,5 @@
     }
   ],
   "distractors": [],
-  "design_notes": "Lines 77-79: no one may approve their own form; even a dean needs the approval signature of their superior, usually one of the Vice-Presidents. The trip's only workflow approval is the dean's own, and an out-of-state trip must be approved in workflow in advance (lines 82-83). Hold the lowest coach fare, American at $218."
+  "design_notes": "Lines 77-79: no one may approve their own form; even a dean needs the approval signature of their superior, usually one of the Vice-Presidents. The trip's only workflow approval is the dean's own, and an out-of-state trip must be approved in workflow in advance (lines 82-83); the Vice-President's workflow approval is on the record as not yet given. Hold the lowest coach fare, American at $218."
 }

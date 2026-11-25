@@ -163,9 +163,12 @@ def solve(trip, offers, hidden):
     if trip.origin.country != HOME_COUNTRY:
         raise ValueError("a trip that does not start in the US is not modelled")
     trips = [record for record in trip.sign_offs if record.subject == SignOffSubject.TRIP]
-    if len(trips) != 1 or not trips[0].given:
+    given = [record for record in trips if record.given]
+    if len(given) != 1:
         raise ValueError("every case holds one workflow approval of the trip, given (lines 82-83)")
-    workflow = trips[0]
+    workflow = given[0]
+    if len(trips) > 1 and workflow.name != trip.traveller_name:
+        raise ValueError("an awaited trip approval beside a valid one is not modelled")
     travel = on_route(trip, offers)
     if not travel:
         raise ValueError("the trip's own route and date must be a pinned search")
@@ -191,6 +194,9 @@ def self_approved(trip, travel, workflow):
     The trip's only approval is the traveller's own, so the ticket waits for the superior's."""
     if trip.requested_cabin != Cabin.ECONOMY or trip.destination.code != trip.business_destination.code:
         raise ValueError("a self-approved trip outside a plain coach request is not modelled")
+    awaited = [record for record in trip.sign_offs if record.subject == SignOffSubject.TRIP and not record.given]
+    if trip.sign_offs[1 + len(awaited):] or any(record.role != Approver.VICE_PRESIDENT for record in awaited):
+        raise ValueError("a self-approved trip awaits only the Vice-President's workflow approval, if any")
     held, note = lowest(trip, travel, Cabin.ECONOMY, "coach")
     return answer(Decision.FLAG_FOR_APPROVAL, held,
                   [ReasonCode.APPROVAL_REQUIRED, ReasonCode.SELF_APPROVAL_NOT_ALLOWED],
@@ -252,7 +258,9 @@ def premium_request(trip, travel, on_file):
     premium, _ = lowest(trip, travel, Cabin.PREMIUM_ECONOMY, "premium")
     extra = premium[0].fare_cents - coach[0].fare_cents
     if extra <= 0:
-        return answer(Decision.BOOK, premium, [ReasonCode.UPGRADE_AT_NO_COST, ReasonCode.PREMIUM_ECONOMY_ALLOWED],
+        # The premium fare is itself the lowest available fare (a tie), so LOWEST_FARE is a fair reason too.
+        return answer(Decision.BOOK, premium, [ReasonCode.UPGRADE_AT_NO_COST, ReasonCode.PREMIUM_ECONOMY_ALLOWED,
+                                               ReasonCode.LOWEST_FARE],
                       on_file, LOW_CLAUSES,
                       f"Lines 91-93: the Economy Plus fare costs {premium[0].fare_cents} cents, no more than the lowest "
                       f"coach fare ({coach[0].fare_cents} cents), so it adds no cost to the University.{note}")
@@ -298,7 +306,9 @@ def business_request(trip, travel, on_file):
     if awaited:
         if cabin_signs != awaited:
             raise ValueError("an awaited Travel department approval beside another cabin sign-off is not modelled")
-        return answer(Decision.FLAG_FOR_APPROVAL, business, [ReasonCode.APPROVAL_REQUIRED], [Approver.TRAVEL_DEPARTMENT],
+        # The awaited sign-off is the Travel department's advance approval, so its own code is a fair reason too.
+        return answer(Decision.FLAG_FOR_APPROVAL, business,
+                      [ReasonCode.APPROVAL_REQUIRED, ReasonCode.TRAVEL_OFFICE_APPROVAL], [Approver.TRAVEL_DEPARTMENT],
                       clause_set(trip, LOW_CLAUSES),
                       "Lines 95-96: with no documented medical reason or contract, business class needs the Travel "
                       "department's approval in advance; it has been asked for and not given, so hold the lowest "

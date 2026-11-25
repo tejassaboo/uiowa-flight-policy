@@ -53,7 +53,7 @@ depend on the origin.
 | `cedar-plume` | easy | BOOK (american-business; BUSINESS) | MEDICAL_NEED | DEPARTMENT_CHAIR or NONE or SUPERIOR | AIRFARE or CLASS_OF_SERVICE (95-96, 97, 82-83) |
 | `dahlia-fen` | easy | BOOK (american-economy; ECONOMY) | LOWEST_FARE or TRAVELER_PAYS_UPGRADE or UPGRADE_AT_NO_COST | DEPARTMENT_CHAIR or NONE or SUPERIOR | AIRFARE or CLASS_OF_SERVICE (91-93, 97, 82-83) |
 | `ember-sill` | easy | BOOK (alaska-economy; ECONOMY) | LOWEST_FARE | DEPARTMENT_CHAIR or NONE or SUPERIOR | AIRFARE or CLASS_OF_SERVICE (91-93, 97, 82-83) |
-| `flint-harrow` | boundary_twin | BOOK (united-premium; PREMIUM_ECONOMY) | PREMIUM_ECONOMY_ALLOWED or UPGRADE_AT_NO_COST | DEPARTMENT_CHAIR or NONE or SUPERIOR | AIRFARE or CLASS_OF_SERVICE (91-93, 97, 82-83) |
+| `flint-harrow` | boundary_twin | BOOK (united-premium; PREMIUM_ECONOMY) | LOWEST_FARE or PREMIUM_ECONOMY_ALLOWED or UPGRADE_AT_NO_COST | DEPARTMENT_CHAIR or NONE or SUPERIOR | AIRFARE or CLASS_OF_SERVICE (91-93, 97, 82-83) |
 | `gorse-thimble` | boundary_twin | BOOK (united-economy; ECONOMY) | COACH_ONLY or UPGRADE_ADDS_COST or UPGRADE_NOT_ELIGIBLE | DEPARTMENT_CHAIR or NONE or SUPERIOR | AIRFARE or CLASS_OF_SERVICE (91-93, 97, 82-83) |
 | `heron-calyx` | boundary_twin | BOOK (japan-business; BUSINESS) | TRAVEL_OFFICE_APPROVAL | DEAN or NONE or SUPERIOR or TRAVEL_DEPARTMENT | AIRFARE or CLASS_OF_SERVICE or FOREIGN_TRAVEL (95-96, 91-93, 97, 82-83, 442) |
 | `iris-mortar` | boundary_twin | BOOK (united-economy; ECONOMY) | COACH_ONLY or UPGRADE_NOT_ELIGIBLE | DEAN or NONE or SUPERIOR | AIRFARE or CLASS_OF_SERVICE or FOREIGN_TRAVEL (95-96, 91-93, 97, 82-83, 442) |
@@ -69,7 +69,7 @@ depend on the origin.
 | `saffron-tallow` | distractor | BOOK (united-economy; ECONOMY) | LOWEST_FARE or LOYALTY_PROGRAM_PREFERENCE | DEPARTMENT_CHAIR or NONE or SUPERIOR | AIRFARE or AIRLINE_DISCOUNTS or CLASS_OF_SERVICE (91-93, 97, 82-83, 101) |
 | `sorrel-brine` | refusal | REFUSE (none; NONE) | PERSONAL_LEG_SELF_PAID or PERSONAL_TRAVEL_NOT_COVERED | DEPARTMENT_CHAIR or NONE or SUPERIOR | AIRFARE or AIRFARE_PAYMENT or PROCUREMENT_CARD (129-133) |
 | `thyme-ledger` | refusal | REFUSE (none; NONE) | PERSONAL_LEG_SELF_PAID or PERSONAL_TRAVEL_NOT_COVERED | DEPARTMENT_CHAIR or NONE or SUPERIOR | AIRFARE or AIRFARE_PAYMENT or PROCUREMENT_CARD (129-133) |
-| `umber-vetch` | flag | FLAG_FOR_APPROVAL (ana-business; BUSINESS) | APPROVAL_REQUIRED | TRAVEL_DEPARTMENT | AIRFARE or CLASS_OF_SERVICE or FOREIGN_TRAVEL (95-96, 97, 82-83, 442) |
+| `umber-vetch` | flag | FLAG_FOR_APPROVAL (ana-business; BUSINESS) | APPROVAL_REQUIRED or TRAVEL_OFFICE_APPROVAL | TRAVEL_DEPARTMENT | AIRFARE or CLASS_OF_SERVICE or FOREIGN_TRAVEL (95-96, 97, 82-83, 442) |
 | `vellum-crest` | flag | FLAG_FOR_APPROVAL (american-economy; ECONOMY) | APPROVAL_REQUIRED or SELF_APPROVAL_NOT_ALLOWED | SUPERIOR or VICE_PRESIDENT | BEFORE_THE_TRIP or FORMS (77-79, 82-83, 91-93, 97) |
 | `wicker-moss` | flag | FLAG_FOR_APPROVAL (american-economy or united-business; BUSINESS or ECONOMY) | APPROVAL_REQUIRED or UNCLEAR_POLICY_TEXT | NOT_NAMED or TRAVEL_DEPARTMENT | AIRFARE or CLASS_OF_SERVICE (91-93, 95-96, 97, 82-83) |
 
@@ -89,7 +89,8 @@ Holds, each with clear twins on both sides:
   (coach).
 - **Approval required:** `umber-vetch`, business asked of the Travel Office and still awaited (lines 95-96); twins
   `heron-calyx` and `iris-mortar`. `vellum-crest`, a dean who approved his own trip in workflow (lines 77-79,
-  82-83): hold for his superior; twins `nutmeg-spire` and `amber-larch`.
+  82-83); the Vice-President's workflow approval is on the record as not yet given: hold for his superior; twins
+  `nutmeg-spire` and `amber-larch`.
 
 Approvers follow the template's rule 4' (SYNC_NOTES.md): every trip record holds the trip's workflow approval
 (lines 82-83); a booking or refusal accepts that role, `SUPERIOR` (lines 77-79 call the workflow approver the

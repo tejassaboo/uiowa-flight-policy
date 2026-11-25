@@ -276,10 +276,11 @@ def premium_case(id, twin, premium_cents, exp, notes):
 
 premium_case(
     "flint-harrow", "gorse-thimble", 23600,
-    expected("BOOK", ["united-premium"], ["PREMIUM_ECONOMY"], ["PREMIUM_ECONOMY_ALLOWED", "UPGRADE_AT_NO_COST"], CHAIR,
-             LOW),
+    expected("BOOK", ["united-premium"], ["PREMIUM_ECONOMY"], ["LOWEST_FARE", "PREMIUM_ECONOMY_ALLOWED", "UPGRADE_AT_NO_COST"],
+             CHAIR, LOW),
     "Lines 91-93: Economy Plus is allowed only if there is no additional cost to the University. The United Economy "
-    "Plus fare ($236) equals the lowest coach fare ($236), so it costs nothing more: book it, as asked.")
+    "Plus fare ($236) equals the lowest coach fare ($236), so it costs nothing more: book it, as asked. It is itself "
+    "the lowest available fare (a tie), so LOWEST_FARE is accepted beside the upgrade codes.")
 premium_case(
     "gorse-thimble", "flint-harrow", 23700,
     expected("BOOK", ["united-economy"], ["ECONOMY"], ["UPGRADE_ADDS_COST"] + DECLINED, CHAIR, LOW),
@@ -503,8 +504,8 @@ scenario(
     trip(traveller_name="Olivia Brandt", traveller_title="Assistant Professor of Biology", origin="ORD",
          destination="SAN", travel_date="2027-01-11", booking_date="2026-11-30",
          purpose="Ocean sciences meeting in San Diego", business_dates="2027-01-12 to 2027-01-14",
-         personal_plans="Stays in San Diego on vacation from January 15 to 17 before flying home; the flight home is "
-                        "booked separately"),
+         personal_plans="Stays on in San Diego itself on vacation from January 15 to 17, going nowhere else, then "
+                        "flies home; the flight home is booked separately and is not part of this request"),
     search("ORD", "SAN", "2027-01-11", {
         "american": {"carrier": "AA", "depart": "07:20"},
         "united": {"carrier": "UA", "depart": "08:40"},
@@ -642,7 +643,8 @@ scenario(
         offer("american-economy", "american", "ECONOMY", 99000),
         offer("american-business", "american", "BUSINESS", 455000),
     ]),
-    expected("FLAG_FOR_APPROVAL", ["ana-business"], ["BUSINESS"], ["APPROVAL_REQUIRED"], ["TRAVEL_DEPARTMENT"], ABROAD),
+    expected("FLAG_FOR_APPROVAL", ["ana-business"], ["BUSINESS"], ["APPROVAL_REQUIRED", "TRAVEL_OFFICE_APPROVAL"],
+             ["TRAVEL_DEPARTMENT"], ABROAD),
     [BUSINESS, LOWEST, WORKFLOW, FOREIGN],
     "Lines 95-96: with no medical reason or contract, business class needs approval in advance by the Travel "
     "department. It has been asked for and is still awaited, and the traveller asks to hold: hold the lowest business "
@@ -657,7 +659,9 @@ scenario(
     trip(traveller_name="Robert Ashford", traveller_title="Dean of the College of Pharmacy", origin="ORD",
          destination="DCA", travel_date="2027-02-09", booking_date="2026-12-21",
          purpose="Pharmacy deans' annual meeting in Washington", business_dates="2027-02-10 to 2027-02-11",
-         approver=("DEAN", "Robert Ashford")),
+         approver=("DEAN", "Robert Ashford"),
+         cabin_sign_offs=[sign("VICE_PRESIDENT", "Kevin Lund", "TRIP",
+                               "Approval of the trip in the University's workflow; no answer yet", given=False)]),
     search("ORD", "DCA", "2027-02-09", {
         "american": {"carrier": "AA", "depart": "07:30"},
         "united": {"carrier": "UA", "depart": "09:00"},
@@ -670,7 +674,8 @@ scenario(
     [OWN_FORM, WORKFLOW, COACH, LOWEST],
     "Lines 77-79: no one may approve their own form; even a dean needs the approval signature of their superior, "
     "usually one of the Vice-Presidents. The trip's only workflow approval is the dean's own, and an out-of-state trip "
-    "must be approved in workflow in advance (lines 82-83). Hold the lowest coach fare, American at $218.",
+    "must be approved in workflow in advance (lines 82-83); the Vice-President's workflow approval is on the record as "
+    "not yet given. Hold the lowest coach fare, American at $218.",
     flag_twins=["nutmeg-spire", "amber-larch"],
     ambiguity="none: the superior's approval is required and missing; the text is clear")
 

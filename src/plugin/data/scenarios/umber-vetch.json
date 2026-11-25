@@ -103,7 +103,8 @@
       "BUSINESS"
     ],
     "reason_codes": [
-      "APPROVAL_REQUIRED"
+      "APPROVAL_REQUIRED",
+      "TRAVEL_OFFICE_APPROVAL"
     ],
     "approvers": [
       "TRAVEL_DEPARTMENT"
